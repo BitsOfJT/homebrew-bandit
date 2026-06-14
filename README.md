@@ -8,12 +8,9 @@ Homebrew tap for [Bandit AI](https://github.com/BitsOfJT/bandit-ai) — a local-
 brew install BitsOfJT/bandit/bandit
 ```
 
-or
-
-```bash
-brew tap BitsOfJT/bandit
-brew install bandit
-```
+> Use the **fully-qualified** name `BitsOfJT/bandit/bandit`. The bare name `bandit`
+> belongs to a different, unrelated formula in Homebrew core (a Python security
+> scanner), so `brew install bandit` would install the wrong tool.
 
 Bandit needs [Ollama](https://ollama.com) running locally. After installing, pull a model:
 
