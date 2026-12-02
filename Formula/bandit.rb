@@ -21,12 +21,17 @@ class Bandit < Formula
 
   def install
     venv = virtualenv_create(libexec, "python3.13")
-    # Homebrew's venv.pip_install adds --no-deps (resources-only). We want a
-    # normal pip resolve from PyPI for this app's runtime dependencies.
-    # --python must come before the pip subcommand name.
+    # Homebrew's venv.pip_install adds --no-deps (resources-only). Until
+    # runtime dependencies are vendored as sha256-pinned Homebrew `resource`
+    # stanzas, install into the isolated virtualenv without --upgrade or shared
+    # pip cache reuse. (--python must come before the pip subcommand name.)
     system Formula["python@3.13"].opt_libexec/"bin/python", "-Im", "pip",
            "--python=#{venv.root}/bin/python",
-           "install", "--upgrade", buildpath.to_s
+           "install",
+           "--no-cache-dir",
+           "--disable-pip-version-check",
+           "--no-input",
+           buildpath.to_s
     bin.install_symlink libexec/"bin/bandit"
   end
 
